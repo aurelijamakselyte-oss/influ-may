@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Influencer & UGC Report — May 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f6f8; color: #1a1a2e; font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.5; }
+  .page { max-width: 1160px; margin: 0 auto; padding: 48px 32px; }
+
+  /* HEADER */
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; }
+  .header-left .eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; margin-bottom: 6px; }
+  .header-left h1 { font-size: 26px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+  .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+  .badge.month  { background: #eff6ff; color: #3b82f6; }
+  .badge.date   { background: #f3f4f6; color: #6b7280; font-weight: 400; }
+
+  .divider { height: 1px; background: #e5e7eb; margin-bottom: 32px; }
+
+  /* SECTION HEADERS */
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .section-label  { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #9ca3af; white-space: nowrap; }
+  .section-rule   { flex: 1; height: 1px; background: #e5e7eb; }
+  .section-badge  { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 5px; white-space: nowrap; }
+  .sb-blue   { background: #eff6ff; color: #3b82f6; }
+  .sb-green  { background: #f0fdf4; color: #059669; }
+  .sb-purple { background: #f5f3ff; color: #7c3aed; }
+  .sb-amber  { background: #fffbeb; color: #d97706; }
+  .sb-gray   { background: #f3f4f6; color: #6b7280; }
+
+  section { margin-bottom: 44px; }
+
+  /* KPI GRIDS */
+  .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .kpi-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+
+  .kpi-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px 22px; }
+  .kpi-card.cindigo { border-top: 3px solid #4f46e5; }
+  .kpi-card.cblue   { border-top: 3px solid #3b82f6; }
+  .kpi-card.cgreen  { border-top: 3px solid #059669; }
+  .kpi-card.camber  { border-top: 3px solid #d97706; }
+  .kpi-card.cpurple { border-top: 3px solid #7c3aed; }
+  .kpi-card.cgray   { border-top: 3px solid #9ca3af; }
+  .kpi-card.cteal   { border-top: 3px solid #0d9488; }
+
+  .kpi-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 8px; }
+  .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; color: #111827; line-height: 1; margin-bottom: 6px; }
+  .kpi-sub   { font-size: 12px; color: #6b7280; }
+  .kpi-delta { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 4px; margin-top: 8px; }
+  .kd-up      { background: #ecfdf5; color: #059669; }
+  .kd-down    { background: #fef2f2; color: #ef4444; }
+  .kd-neutral { background: #f3f4f6; color: #6b7280; }
+  .kd-blue    { background: #eff6ff; color: #3b82f6; }
+  .kd-purple  { background: #f5f3ff; color: #7c3aed; }
+
+  /* PANELS */
+  .two-col   { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .col-6040  { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+
+  .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; }
+  .panel-title { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 3px; }
+  .panel-sub   { font-size: 12px; color: #9ca3af; margin-bottom: 18px; }
+
+  /* STAT ROWS */
+  .stat-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px; }
+  .stat-item:last-child { border-bottom: none; }
+  .stat-label { color: #6b7280; }
+  .stat-val   { font-weight: 700; color: #111827; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; }
+  .stag { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+  .stag-up     { background: #ecfdf5; color: #059669; }
+  .stag-blue   { background: #eff6ff; color: #3b82f6; }
+  .stag-purple { background: #f5f3ff; color: #7c3aed; }
+  .stag-gray   { background: #f3f4f6; color: #6b7280; }
+
+  /* BAR CHART */
+  .bar-chart { display: flex; flex-direction: column; gap: 13px; }
+  .bar-row   { display: flex; flex-direction: column; gap: 4px; }
+  .bar-meta  { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .bar-name  { color: #374151; font-weight: 500; }
+  .bar-val   { color: #6b7280; font-variant-numeric: tabular-nums; font-size: 12px; }
+  .bar-track { height: 7px; background: #f3f4f6; border-radius: 99px; overflow: hidden; }
+  .bar-fill  { height: 100%; border-radius: 99px; animation: growBar 1s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes growBar { from { width: 0 !important; } }
+  .bf-indigo { background: #4f46e5; }
+  .bf-blue   { background: #818cf8; }
+  .bf-amber  { background: #f59e0b; }
+  .bf-green  { background: #10b981; }
+  .bf-teal   { background: #0d9488; }
+  .bf-gray   { background: #d1d5db; }
+
+  /* RANK LIST */
+  .rank-list { display: flex; flex-direction: column; }
+  .rank-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+  .rank-item:last-child { border-bottom: none; }
+  .rank-num  { font-size: 11px; font-weight: 600; color: #d1d5db; min-width: 18px; text-align: right; }
+  .rank-num.gold { color: #d97706; }
+  .rank-name { flex: 1; font-size: 13px; font-weight: 500; color: #374151; }
+  .rank-rev  { font-size: 13px; font-weight: 700; color: #111827; font-variant-numeric: tabular-nums; }
+  .rank-tag  { font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px; }
+  .rt-inf    { background: #eff6ff; color: #3b82f6; }
+  .rt-ugc    { background: #f5f3ff; color: #7c3aed; }
+
+  /* UGC DIVIDER within panel */
+  .ugc-divider { display: flex; align-items: center; gap: 8px; margin: 14px 0 10px; }
+  .ugc-divider-line { flex: 1; height: 1px; background: #e5e7eb; }
+  .ugc-divider-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #7c3aed; padding: 2px 8px; background: #f5f3ff; border-radius: 4px; }
+
+  /* CAMPAIGN TABLE */
+  .table-wrap { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+  .table-head { padding: 18px 22px 0; }
+  table { width: 100%; border-collapse: collapse; }
+  thead tr { border-bottom: 1px solid #f3f4f6; }
+  th { padding: 9px 12px; text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: #9ca3af; }
+  td { padding: 10px 12px; font-size: 12px; color: #374151; border-bottom: 1px solid #f9fafb; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafafa; }
+  td.bold { font-weight: 600; color: #111827; }
+  td.mono { font-variant-numeric: tabular-nums; }
+
+  /* LIFETIME STRIP */
+  .lifetime-strip { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; display: grid; grid-template-columns: repeat(6, 1fr); overflow: hidden; }
+  .ls-cell { padding: 16px 18px; border-right: 1px solid #e5e7eb; }
+  .ls-cell:last-child { border-right: none; }
+  .ls-label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9ca3af; margin-bottom: 5px; }
+  .ls-value { font-size: 19px; font-weight: 700; color: #111827; letter-spacing: -0.02em; }
+
+  /* MoM CHART */
+  .chart-panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; }
+  .chart-title { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 3px; }
+  .chart-sub   { font-size: 12px; color: #9ca3af; margin-bottom: 20px; }
+
+  /* NOTE */
+  .note-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 11px 15px; font-size: 12px; color: #92400e; margin-top: 12px; }
+  .note-box strong { font-weight: 600; }
+  .info-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 11px 15px; font-size: 12px; color: #166534; margin-top: 12px; }
+  .info-box strong { font-weight: 600; }
+
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 12px; color: #9ca3af; }
+  .footer-brand { font-size: 13px; font-weight: 700; color: #4f46e5; }
+
+  @media (max-width: 900px) {
+    .kpi-grid-4,.kpi-grid-5,.kpi-grid-6 { grid-template-columns: 1fr 1fr; }
+    .two-col,.three-col,.col-6040 { grid-template-columns: 1fr; }
+    .lifetime-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="eyebrow">CGTrader · Influencer &amp; UGC Program</div>
+      <h1>May 2026 — Full Month Report</h1>
+    </div>
+    <div class="header-right">
+      <div class="badge month">May 2026 · Full Month</div>
+      <div class="badge date">6 creators · 13 campaigns</div>
+      <div class="badge date">Generated June 1, 2026</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- SECTION 1: MAY OVERVIEW -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">01 — May 2026</div>
+      <div class="section-badge sb-blue">Full Month</div>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="kpi-grid-5" style="margin-bottom:12px;">
+      <div class="kpi-card cindigo">
+        <div class="kpi-label">Total GMV</div>
+        <div class="kpi-value">$30,362</div>
+        <div class="kpi-sub">Influencer + UGC combined</div>
+        <div class="kpi-delta kd-down">↓ −17% vs April ($36,582)</div>
+      </div>
+      <div class="kpi-card cgreen">
+        <div class="kpi-label">ROAS</div>
+        <div class="kpi-value">5.57×</div>
+        <div class="kpi-sub">$5,450 paid spend</div>
+        <div class="kpi-delta kd-neutral">Seeding month</div>
+      </div>
+      <div class="kpi-card camber">
+        <div class="kpi-label">Paid Spend</div>
+        <div class="kpi-value">$5,450</div>
+        <div class="kpi-sub">13 campaigns · 6 creators</div>
+        <div class="kpi-delta kd-blue">98,828 views</div>
+      </div>
+      <div class="kpi-card camber">
+        <div class="kpi-label">Booked Spend</div>
+        <div class="kpi-value">$3,673</div>
+        <div class="kpi-sub">Contracted · pending live</div>
+        <div class="kpi-delta kd-blue">June pipeline</div>
+      </div>
+      <div class="kpi-card cgray">
+        <div class="kpi-label">Avg CPV</div>
+        <div class="kpi-value">$0.055</div>
+        <div class="kpi-sub">98,828 total views</div>
+        <div class="kpi-delta kd-neutral">Consistent with Apr</div>
+      </div>
+    </div>
+
+    <!-- Revenue breakdown + weekly trend -->
+    <div class="col-6040">
+
+      <!-- Revenue by creator bars -->
+      <div class="panel">
+        <div class="panel-title">May GMV by Creator / Code</div>
+        <div class="panel-sub">Coupon dashboard · May 2026 full month</div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">Yugiwow (YUGIWOW10)</span><span class="bar-val">$17,700 · 58.3%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-indigo" style="width:100%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">DatBoiEle</span><span class="bar-val">$6,860 · 22.6%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-blue" style="width:38.8%"></div></div>
+          </div>
+
+          <!-- UGC divider -->
+          <div class="ugc-divider">
+            <div class="ugc-divider-line"></div>
+            <div class="ugc-divider-label">UGC</div>
+            <div class="ugc-divider-line"></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">SEARCH10 <span style="font-size:10px;color:#7c3aed;font-weight:600;">UGC</span></span><span class="bar-val">$2,730 · 9.0%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-teal" style="width:15.4%"></div></div>
+          </div>
+
+          <!-- Back to influencer -->
+          <div class="ugc-divider">
+            <div class="ugc-divider-line"></div>
+            <div class="ugc-divider-label">Influencer</div>
+            <div class="ugc-divider-line"></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">Alfie Vaughan</span><span class="bar-val">$740 · 2.4%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-amber" style="width:4.2%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">Resourceful Minis</span><span class="bar-val">$582 · 1.9%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-amber" style="width:3.3%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">Rising Ape</span><span class="bar-val">$574 · 1.9%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-amber" style="width:3.2%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta"><span class="bar-name">Others (Hamza, Kevin, Poly…)</span><span class="bar-val">$967 · 3.1%</span></div>
+            <div class="bar-track"><div class="bar-fill bf-gray" style="width:5.5%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly trend + stats -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="panel">
+          <div class="panel-title">Weekly GMV — May</div>
+          <div class="panel-sub">Week-by-week · full month</div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-meta"><span class="bar-name">May 1–7</span><span class="bar-val">$7,334</span></div>
+              <div class="bar-track"><div class="bar-fill bf-indigo" style="width:85.4%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span class="bar-name">May 8–14</span><span class="bar-val">$8,589 <span style="font-size:11px;color:#059669;font-weight:600;">+17%</span></span></div>
+              <div class="bar-track"><div class="bar-fill bf-indigo" style="width:100%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span class="bar-name">May 15–21</span><span class="bar-val">$6,687 <span style="font-size:11px;color:#ef4444;font-weight:600;">−22%</span></span></div>
+              <div class="bar-track"><div class="bar-fill bf-indigo" style="width:77.9%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span class="bar-name">May 22–31</span><span class="bar-val">$7,752</span></div>
+              <div class="bar-track"><div class="bar-fill bf-blue" style="width:90.3%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">May Campaigns</div>
+          <div class="stat-item"><span class="stat-label">Campaigns published</span><span class="stat-val">13</span></div>
+          <div class="stat-item"><span class="stat-label">Unique creators</span><span class="stat-val">6</span></div>
+          <div class="stat-item"><span class="stat-label">Total views</span><span class="stat-val">98,828</span></div>
+          <div class="stat-item"><span class="stat-label">Total committed</span><span class="stat-val">$9,123</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2: INFLUENCER vs UGC BREAKDOWN -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">02 — Influencer vs UGC</div>
+      <div class="section-badge sb-purple">May 2026</div>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="two-col">
+
+      <!-- Influencer -->
+      <div class="panel" style="border-top:3px solid #3b82f6;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+          <div class="panel-title">Influencer Program</div>
+          <span class="stag stag-blue">Paid creators</span>
+        </div>
+        <div class="panel-sub">YouTube integrations &amp; shorts · May 2026</div>
+        <div class="stat-item"><span class="stat-label">GMV</span><span class="stat-val">$27,453</span></div>
+        <div class="stat-item"><span class="stat-label">Share of total</span><span class="stat-val">90.4%</span></div>
+        <div class="stat-item"><span class="stat-label">Spend</span><span class="stat-val">$5,450</span></div>
+        <div class="stat-item"><span class="stat-label">ROAS</span><span class="stat-val">5.04×</span></div>
+        <div class="stat-item"><span class="stat-label">Top creator</span><span class="stat-val">Yugiwow · $17,700</span></div>
+        <div class="stat-item"><span class="stat-label">Rising creator</span><span class="stat-val">DatBoiEle · $6,860 <span class="stag stag-up">↑ fast</span></span></div>
+        <div class="stat-item"><span class="stat-label">Campaigns</span><span class="stat-val">13 · 6 creators</span></div>
+      </div>
+
+      <!-- UGC -->
+      <div class="panel" style="border-top:3px solid #7c3aed;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
+          <div class="panel-title">UGC Content</div>
+          <span class="stag stag-purple">Community-driven</span>
+        </div>
+        <div class="panel-sub">Billo creators &amp; search-driven coupons · May 2026</div>
+        <div class="stat-item"><span class="stat-label">GMV</span><span class="stat-val">$2,909</span></div>
+        <div class="stat-item"><span class="stat-label">Share of total</span><span class="stat-val">9.6%</span></div>
+        <div class="stat-item"><span class="stat-label">Active codes</span><span class="stat-val">SEARCH10, WORLDS10</span></div>
+        <div class="stat-item"><span class="stat-label">Top code</span><span class="stat-val">SEARCH10 · $2,730 · 82 orders</span></div>
+        <div class="stat-item"><span class="stat-label">ROAS (SEARCH10)</span><span class="stat-val">13.94× <span class="stag stag-up">Strong</span></span></div>
+        <div class="stat-item"><span class="stat-label">WORLDS10</span><span class="stat-val">$179 · 6 orders</span></div>
+        <div class="stat-item"><span class="stat-label">UGC spend</span><span class="stat-val">~$594 <span class="stag stag-purple">Low cost</span></span></div>
+        <div class="info-box" style="margin-top:14px;">
+          <strong>UGC is succeeding.</strong> SEARCH10 alone delivers 13.94× ROAS — among the highest in the program — with minimal management overhead.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION: YUGIWOW10 COUPON ANALYSIS -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">Coupon Deep Dive</div>
+      <div class="section-badge sb-amber">YUGIWOW10 · May Impact</div>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="col-6040">
+
+      <!-- Weekly bar chart -->
+      <div class="panel">
+        <div class="panel-title">YUGIWOW10 — Weekly GMV in May</div>
+        <div class="panel-sub">Restriction applied May 18: $15 min basket · max 1 use per user · new code YUGIFAM issued</div>
+        <div class="bar-chart" style="margin-bottom:16px;">
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">May 1–8</span>
+              <span class="bar-val">$6,000</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bf-indigo" style="width:97.9%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">May 9–16</span>
+              <span class="bar-val">$6,130 <span style="font-size:11px;color:#059669;font-weight:600;">+2%</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bf-indigo" style="width:100%"></div></div>
+          </div>
+
+          <!-- Restriction marker -->
+          <div style="display:flex;align-items:center;gap:8px;margin:4px 0;">
+            <div style="flex:1;height:1px;background:#fde68a;"></div>
+            <div style="font-size:10px;font-weight:700;color:#d97706;background:#fffbeb;padding:2px 10px;border-radius:4px;border:1px solid #fde68a;white-space:nowrap;">⚙ May 18 — Restriction applied</div>
+            <div style="flex:1;height:1px;background:#fde68a;"></div>
+          </div>
+
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">May 17–24 <span style="font-size:10px;color:#9ca3af;">(restriction mid-week)</span></span>
+              <span class="bar-val">$3,690 <span style="font-size:11px;color:#ef4444;font-weight:600;">−40%</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bf-amber" style="width:60.2%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span class="bar-name">May 25–31 <span style="font-size:10px;color:#9ca3af;">(first full restricted week)</span></span>
+              <span class="bar-val">$1,860 <span style="font-size:11px;color:#ef4444;font-weight:600;">−50%</span></span>
+            </div>
+            <div class="bar-track"><div class="bar-fill bf-amber" style="width:30.3%"></div></div>
+          </div>
+        </div>
+        <div class="note-box">
+          <strong>Pre-restriction avg (wk 1–2):</strong> ~$6,065/week &nbsp;·&nbsp; <strong>Post-restriction avg (wk 3–4):</strong> ~$2,775/week &nbsp;·&nbsp; <strong>Drop: −54%</strong>
+        </div>
+      </div>
+
+      <!-- Right: stats + interpretation -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <div class="panel">
+          <div class="panel-title">May YUGIWOW10 Summary</div>
+          <div class="panel-sub">Code performance · full month</div>
+          <div class="stat-item"><span class="stat-label">Total May GMV</span><span class="stat-val">$17,680</span></div>
+          <div class="stat-item"><span class="stat-label">Orders (May)</span><span class="stat-val">518</span></div>
+          <div class="stat-item"><span class="stat-label">Avg order value</span><span class="stat-val">$34.13</span></div>
+          <div class="stat-item"><span class="stat-label">Pre-restriction avg/wk</span><span class="stat-val">$6,065</span></div>
+          <div class="stat-item"><span class="stat-label">Post-restriction avg/wk</span><span class="stat-val">$2,775</span></div>
+          <div class="stat-item"><span class="stat-label">New code issued</span><span class="stat-val"><span class="stag stag-up">YUGIFAM</span> May 18</span></div>
+        </div>
+
+        <div class="panel" style="border-left:3px solid #d97706;">
+          <div class="panel-title" style="margin-bottom:8px;">What this means</div>
+          <div style="font-size:12px;color:#6b7280;line-height:1.7;">
+            The −54% drop after May 18 confirms the code was being used at scale by users <strong style="color:#374151;">outside Yugiwow's audience</strong> — likely via AI search (Google AI Mode, ChatGPT). The restriction filtered this out.<br><br>
+            The remaining volume ($2,775/wk) reflects <strong style="color:#374151;">genuine Yugiwow viewer conversions</strong> — a cleaner, more attributable signal. YUGIFAM launched the same day to track new-campaign traffic separately.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: MAY CAMPAIGN TABLE -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">03 — May Campaign Detail</div>
+      <div class="section-badge sb-blue">13 campaigns</div>
+      <div class="section-rule"></div>
+    </div>
+    <div class="table-wrap">
+      <div class="table-head">
+        <div class="panel-title" style="margin-bottom:3px;">All May 2026 Campaigns</div>
+        <div class="panel-sub">By creator · 6 unique creators · $5,450 total spend</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Creator</th>
+            <th>Date</th>
+            <th>Channel</th>
+            <th>Type</th>
+            <th>Vertical</th>
+            <th>Spend</th>
+            <th>Views</th>
+            <th>CPV</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="bold">Yugiwow</td><td class="mono">May 5</td><td>YouTube</td><td>Short</td><td>3D Print</td><td class="mono">$125</td><td class="mono">6,603</td><td class="mono">$0.02</td></tr>
+          <tr><td class="bold">Alfie Vaughan</td><td class="mono">May 6</td><td>YouTube</td><td>Short</td><td>CG</td><td class="mono">$200</td><td class="mono">10,428</td><td class="mono">$0.02</td></tr>
+          <tr><td class="bold">MicahTheJord</td><td class="mono">May 8</td><td>YouTube</td><td>Long form</td><td>CG</td><td class="mono">$3,000</td><td class="mono">57,124</td><td class="mono">$0.05</td></tr>
+          <tr><td class="bold">MicahTheJord</td><td class="mono">May 10</td><td>YouTube</td><td>Short</td><td>CG</td><td class="mono">$500</td><td class="mono">6,900</td><td class="mono">$0.07</td></tr>
+          <tr><td class="bold">Polyrendr</td><td class="mono">May 12</td><td>YouTube</td><td>Long form</td><td>CG</td><td class="mono">$300</td><td class="mono">5,239</td><td class="mono">$0.06</td></tr>
+          <tr><td class="bold">Mark Miko</td><td class="mono">May 26</td><td>YouTube</td><td>Long form</td><td>CG</td><td class="mono">$600</td><td class="mono">6,770</td><td class="mono">$0.09</td></tr>
+          <tr><td class="bold">Yugiwow</td><td class="mono">May 26</td><td>YouTube</td><td>Short</td><td>3D Print</td><td class="mono">$125</td><td class="mono">2,452</td><td class="mono">$0.05</td></tr>
+          <tr><td class="bold">Yugiwow</td><td class="mono">May 26</td><td>Instagram</td><td>Reel</td><td>3D Print</td><td class="mono">$0</td><td class="mono">—</td><td class="mono">—</td></tr>
+          <tr><td class="bold">Mark Miko</td><td class="mono">May 28</td><td>YouTube</td><td>Short</td><td>CG</td><td class="mono">$100</td><td class="mono">1,211</td><td class="mono">$0.08</td></tr>
+          <tr><td class="bold">Arghanion's Puzzlebox</td><td class="mono">May 29</td><td>YouTube</td><td>Long form</td><td>CG</td><td class="mono">$200</td><td class="mono">404</td><td class="mono">—</td></tr>
+          <tr><td class="bold">Mark Miko</td><td class="mono">May 29–30</td><td>Instagram</td><td>Reel ×2</td><td>CG</td><td class="mono">$200</td><td class="mono">—</td><td class="mono">—</td></tr>
+          <tr><td class="bold">Mark Miko</td><td class="mono">May 30</td><td>YouTube</td><td>Short</td><td>CG</td><td class="mono">$100</td><td class="mono">1,697</td><td class="mono">$0.06</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: LIFETIME -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">04 — Program Lifetime</div>
+      <div class="section-badge sb-gray">Since Launch</div>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="lifetime-strip" style="margin-bottom:12px;">
+      <div class="ls-cell"><div class="ls-label">Total GMV</div><div class="ls-value">$130,443</div></div>
+      <div class="ls-cell"><div class="ls-label">Paid Spend</div><div class="ls-value">~$11,160</div></div>
+      <div class="ls-cell"><div class="ls-label">Booked Spend</div><div class="ls-value">$23,274</div></div>
+      <div class="ls-cell"><div class="ls-label">Lifetime ROAS</div><div class="ls-value">11.69×</div></div>
+      <div class="ls-cell"><div class="ls-label">Total Orders</div><div class="ls-value">3,400+</div></div>
+      <div class="ls-cell"><div class="ls-label">Avg Order Value</div><div class="ls-value">~$31</div></div>
+    </div>
+
+    <div class="two-col">
+
+      <!-- Lifetime leaderboard -->
+      <div class="panel">
+        <div class="panel-title">Lifetime GMV Leaderboard</div>
+        <div class="panel-sub">All-time by creator · influencer + UGC</div>
+        <div class="rank-list">
+          <div class="rank-item">
+            <span class="rank-num gold">01</span>
+            <span class="rank-name">Yugiwow</span>
+            <span class="rank-tag rt-inf">Influencer</span>
+            <span class="rank-rev">$91,100</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-num">02</span>
+            <span class="rank-name">Rising Ape</span>
+            <span class="rank-tag rt-inf">Influencer</span>
+            <span class="rank-rev">$14,200</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-num">03</span>
+            <span class="rank-name">Alfie Vaughan</span>
+            <span class="rank-tag rt-inf">Influencer</span>
+            <span class="rank-rev">$10,100</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-num">04</span>
+            <span class="rank-name">DatBoiEle</span>
+            <span class="rank-tag rt-inf">Influencer</span>
+            <span class="rank-rev">$7,130</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-num">05</span>
+            <span class="rank-name">SEARCH10</span>
+            <span class="rank-tag rt-ugc">UGC</span>
+            <span class="rank-rev">$2,760</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-num">06</span>
+            <span class="rank-name">Resourceful Minis</span>
+            <span class="rank-tag rt-inf">Influencer</span>
+            <span class="rank-rev">$1,840</span>
+          </div>
+          <div class="rank-item">
+            <span class="rank-num">07</span>
+            <span class="rank-name">WORLDS10</span>
+            <span class="rank-tag rt-ugc">UGC</span>
+            <span class="rank-rev">$1,230</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MoM GMV chart -->
+      <div class="chart-panel">
+        <div class="chart-title">GMV Month over Month</div>
+        <div class="chart-sub">Dec 2025 – May 2026 · full months</div>
+        <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
+          <defs>
+            <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.85"/>
+              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid: max $40k = 160px, $10k=40px -->
+          <line x1="32" y1="10"  x2="410" y2="10"  stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="32" y1="50"  x2="410" y2="50"  stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="32" y1="90"  x2="410" y2="90"  stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="32" y1="130" x2="410" y2="130" stroke="#f3f4f6" stroke-width="1"/>
+          <line x1="32" y1="170" x2="410" y2="170" stroke="#e5e7eb" stroke-width="1.5"/>
+
+          <text x="28" y="173" text-anchor="end" fill="#9ca3af" font-size="9" font-family="Inter">$0</text>
+          <text x="28" y="133" text-anchor="end" fill="#9ca3af" font-size="9" font-family="Inter">$10k</text>
+          <text x="28" y="93"  text-anchor="end" fill="#9ca3af" font-size="9" font-family="Inter">$20k</text>
+          <text x="28" y="53"  text-anchor="end" fill="#9ca3af" font-size="9" font-family="Inter">$30k</text>
+          <text x="28" y="13"  text-anchor="end" fill="#9ca3af" font-size="9" font-family="Inter">$40k</text>
+
+          <!-- bars: 6 months, width 38, centers: 60,110,160,210,270,330 -->
+          <!-- Dec $4,850 → 19.4px -->
+          <rect x="41"  y="151" width="38" height="19"  fill="url(#gB)" rx="3"/>
+          <!-- Jan $11,800 → 47.2px -->
+          <rect x="91"  y="123" width="38" height="47"  fill="url(#gB)" rx="3"/>
+          <!-- Feb $17,991 → 71.9px -->
+          <rect x="141" y="98"  width="38" height="72"  fill="url(#gB)" rx="3"/>
+          <!-- Mar $28,981 → 115.9px -->
+          <rect x="201" y="54"  width="38" height="116" fill="url(#gB)" rx="3"/>
+          <!-- Apr $36,582 → 146.3px -->
+          <rect x="261" y="24"  width="38" height="146" fill="url(#gB)" rx="3"/>
+          <!-- May $30,362 → 121.4px -->
+          <rect x="321" y="49"  width="38" height="121" fill="url(#gB)" rx="3"/>
+
+          <!-- Value labels -->
+          <text x="60"  y="146" text-anchor="middle" fill="#6b7280" font-size="9"  font-family="Inter" font-weight="600">$4.9k</text>
+          <text x="110" y="118" text-anchor="middle" fill="#6b7280" font-size="9"  font-family="Inter" font-weight="600">$11.8k</text>
+          <text x="160" y="93"  text-anchor="middle" fill="#6b7280" font-size="9"  font-family="Inter" font-weight="600">$18k</text>
+          <text x="220" y="49"  text-anchor="middle" fill="#6b7280" font-size="9"  font-family="Inter" font-weight="600">$29k</text>
+          <text x="280" y="18"  text-anchor="middle" fill="#4f46e5" font-size="9"  font-family="Inter" font-weight="700">$36.6k</text>
+          <text x="340" y="43"  text-anchor="middle" fill="#374151" font-size="9"  font-family="Inter" font-weight="700">$30.4k</text>
+
+          <!-- X labels -->
+          <text x="60"  y="188" text-anchor="middle" fill="#6b7280" font-size="9" font-family="Inter">Dec</text>
+          <text x="110" y="188" text-anchor="middle" fill="#6b7280" font-size="9" font-family="Inter">Jan</text>
+          <text x="160" y="188" text-anchor="middle" fill="#6b7280" font-size="9" font-family="Inter">Feb</text>
+          <text x="220" y="188" text-anchor="middle" fill="#6b7280" font-size="9" font-family="Inter">Mar</text>
+          <text x="280" y="188" text-anchor="middle" fill="#6b7280" font-size="9" font-family="Inter">Apr</text>
+          <text x="340" y="188" text-anchor="middle" fill="#374151" font-size="9" font-family="Inter" font-weight="600">May</text>
+
+          <!-- MoM badges -->
+          <rect x="85"  y="193" width="32" height="15" fill="#ecfdf5" rx="3"/>
+          <text x="101" y="204" text-anchor="middle" fill="#059669" font-size="8" font-family="Inter" font-weight="700">+143%</text>
+          <rect x="135" y="193" width="28" height="15" fill="#ecfdf5" rx="3"/>
+          <text x="149" y="204" text-anchor="middle" fill="#059669" font-size="8" font-family="Inter" font-weight="700">+52%</text>
+          <rect x="195" y="193" width="28" height="15" fill="#ecfdf5" rx="3"/>
+          <text x="209" y="204" text-anchor="middle" fill="#059669" font-size="8" font-family="Inter" font-weight="700">+61%</text>
+          <rect x="255" y="193" width="28" height="15" fill="#ecfdf5" rx="3"/>
+          <text x="269" y="204" text-anchor="middle" fill="#059669" font-size="8" font-family="Inter" font-weight="700">+26%</text>
+          <rect x="315" y="193" width="28" height="15" fill="#fef2f2" rx="3"/>
+          <text x="329" y="204" text-anchor="middle" fill="#ef4444" font-size="8" font-family="Inter" font-weight="700">−17%</text>
+        </svg>
+        <div class="note-box" style="margin-top:8px;">
+          May −17% vs April's record is expected — April was driven by Yugiwow's single highest-ever month. May's $3,673 booked spend feeds June recovery.
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <p>Data Sources: Campaign Performance CSV · Coupon Performance CSV · May Coupon Dashboard Screenshot</p>
+      <p style="margin-top:3px;">May 1–31, 2026 · Full month · Generated June 1, 2026</p>
+    </div>
+    <div class="footer-brand">CGTrader</div>
+  </footer>
+
+</div>
+</body>
+</html>
